@@ -48,14 +48,14 @@ struct FDCRuntimeTests {
     //
     // What the guard does NOT catch:
     //   • Text where a few INCIDENTAL high-IDF Q-IDs happen to match the
-    //     winning code's large signature. "ADR-016 wings as the provenance
+    //     winning code's large signature. "wings as the provenance
     //     organizational axis" produces ≤ 4 tied codes because "wing" maps
     //     to Q1172934 (IDF ≈ 4.1, present in 17 codes) — a high-IDF Q-ID
     //     that coincidentally appears in the 974.x US-history signatures.
     //     This is a classifier quality limit: the v1.0 frame has no
     //     software-domain vocabulary, so coincidental biology/anatomy Q-IDs
-    //     bleed through. The embedding encoder (when added) will handle
-    //     these cases.
+    //     bleed through. A host-supplied learned semantic lane (per CORPUSKIT_SPEC §9.2)
+    //     would handle these cases.
     //
     // Tests here prove the guard works for its intended class of inputs,
     // not that every software phrase returns UNRESOLVED.

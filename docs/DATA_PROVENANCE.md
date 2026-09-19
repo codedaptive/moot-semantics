@@ -3,10 +3,10 @@
 
 This venue contains package source loaded by the public-library publisher.
 
-- Venue release: `v1.0.32`
+- Venue release: `v1.1.0`
 - Canonical source repository: `mootx01-ee`
-- Canonical source commit: `6fe29be84ff7ccdae2aaa0dcffb78ecada6076cb`
-- Source snapshot date: `2026-07-15T02:11:28-05:00`
+- Canonical source commit: `79de0b6db03bcd8a1768e99dcab6fc20c44217d5`
+- Source snapshot date: `2026-09-18T21:16:22-05:00`
 - Publisher: `scripts/lib_publish/publish-libraries.py`
 - Venue license: Apache-2.0, subject to any exception recorded in
   [`LICENSES_THIRD_PARTY.md`](LICENSES_THIRD_PARTY.md)
@@ -30,6 +30,7 @@ This venue contains package source loaded by the public-library publisher.
 | [`packages/libs/LatticeLib/Sources/LatticeLib/Resources/HMMTaggerModel.json`](../packages/libs/LatticeLib/Sources/LatticeLib/Resources/HMMTaggerModel.json) | runtime/package resource | `63e69d8880f8c8321d5f0b75b842cb66c2b829c6d62df5f6fb4d266909c3a46e` |
 | [`packages/libs/LatticeLib/Sources/LatticeLib/Resources/Lexicon.json`](../packages/libs/LatticeLib/Sources/LatticeLib/Resources/Lexicon.json) | runtime/package resource | `35217f50986823db2fb27bbf174161034d041a0d0e1da7622c9820dbedc06548` |
 | [`packages/libs/LatticeLib/Sources/LatticeLib/Resources/QIDClosureEdges.json`](../packages/libs/LatticeLib/Sources/LatticeLib/Resources/QIDClosureEdges.json) | runtime/package resource | `ad630a8d671e65742d7a0c0dd1fcb01345c94d1bb32381ab80a760ff5f143216` |
+| [`packages/libs/LatticeLib/Sources/LatticeLib/Resources/QIDFacts.json`](../packages/libs/LatticeLib/Sources/LatticeLib/Resources/QIDFacts.json) | runtime/package resource | `20d1b72c4dccb2f72be6cb7068549d7c869b80d1b1a92e7a4e69722c80a11777` |
 | [`packages/libs/LatticeLib/Sources/LatticeLib/Resources/SnowballEnglish.json`](../packages/libs/LatticeLib/Sources/LatticeLib/Resources/SnowballEnglish.json) | runtime/package resource | `2c3ac2aedf2f263e9c95b388e6ec4014041a5a1b1c7d60e8b417cb1f4c9d5ae6` |
 | [`packages/libs/LatticeLib/Sources/LatticeLib/Resources/WordClassTable.json`](../packages/libs/LatticeLib/Sources/LatticeLib/Resources/WordClassTable.json) | runtime/package resource | `5bc0ae1616778e8314b06fcbe3e445e8531934ae82d35102990eff6edd066eba` |
 | [`packages/libs/LatticeLib/rust/tests/fixtures/fdc_code_language_conformance.json`](../packages/libs/LatticeLib/rust/tests/fixtures/fdc_code_language_conformance.json) | test/conformance vector | `5681432bdb5b2c94cef8b4a51277cf61a94cf49795ef5e2a616cb72b62033a0c` |

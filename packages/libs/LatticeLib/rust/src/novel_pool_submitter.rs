@@ -7,8 +7,21 @@
 // resident Autonomic Governor (NeuronKit). The durable landing zone is
 // a local directory configured via:
 //   1. LATTICE_POOL_DIR environment variable (takes priority).
-//   2. XDG_DATA_HOME/mootx01/lattice/pool/ or
-//      ~/.local/share/mootx01/lattice/pool/ (non-Apple default).
+//   2. Apple: <Application Support>/com.mootx01.lattice/pool/, byte-identical
+//      to what Swift `NovelPoolSubmitter.resolvePoolDirectory()` resolves.
+//   3. Linux and Windows: <configuration>/lattice/pool/, inside the install's
+//      own base directory.
+//
+// PARITY, exactly: the two ports agree on Apple and only on Apple. Swift has
+// no Linux or Windows target, so on those platforms there is nothing to agree
+// with and the pool follows the install's base directory rather than an Apple
+// container convention that means nothing there. Agreeing on Apple is what
+// matters: a developer running both ports on one Mac must reduce into ONE
+// writable WordClassTable.json, or learned word-class rows diverge while the
+// bundled artifacts and input bytes match. `apple_pool_directory` and
+// `configured_pool_directory` are the two rules, pinned by
+// `pool_directory_pin_test.rs` against the Swift twins in
+// `NovelPoolSubmitterTests.swift`.
 //
 // Terminal state: token drained → JSON file written to pool directory →
 // pool-reducer (`pool_reducer::reduce`) consumes files and merges novel
@@ -31,15 +44,52 @@ use crate::novel_token_cache::{PoolSubmission, Submitter};
 
 // ─── Default pool directory ───────────────────────────────────────────────────
 
-/// Resolves the pool directory from environment or platform default:
+/// The folder that holds the pool and the merged table inside an install's
+/// own base directory, on the platforms that resolve it that way (Linux and
+/// Windows). Distinct from the Apple sibling folder, whose name is the
+/// product identity's `LATTICE_FOLDER` (`com.mootx01.lattice`): that one sits
+/// BESIDE the install's folder under Application Support because on Apple the
+/// pool is machine-wide, shared across installs.
+pub const CONFIGURATION_LATTICE_FOLDER: &str = "lattice";
+
+/// The pool folder inside whichever lattice folder applies.
+pub const POOL_FOLDER: &str = "pool";
+
+/// The Apple rule: `<Application Support>/com.mootx01.lattice/pool`. Twin of
+/// Swift `NovelPoolSubmitter.applePoolDirectory(applicationSupport:)`, and the
+/// one place this port reads the product identity's `LATTICE_FOLDER`.
+pub fn apple_pool_directory(application_support: &Path) -> PathBuf {
+    application_support
+        .join(moot_product_identity::storage::LATTICE_FOLDER)
+        .join(POOL_FOLDER)
+}
+
+/// The Linux and Windows rule: `<configuration>/lattice/pool`. Twin of Swift
+/// `NovelPoolSubmitter.configuredPoolDirectory(configurationDirectory:)`.
+pub fn configured_pool_directory(configuration_directory: &Path) -> PathBuf {
+    configuration_directory
+        .join(CONFIGURATION_LATTICE_FOLDER)
+        .join(POOL_FOLDER)
+}
+
+/// Resolves the pool directory from environment or the product default:
 ///   1. `LATTICE_POOL_DIR` env var, if set and non-empty.
-///   2. POSIX: `$XDG_DATA_HOME/mootx01/lattice/pool/`, else
-///      `~/.local/share/mootx01/lattice/pool/`.
-///   3. Windows: `%LOCALAPPDATA%\mootx01\lattice\pool\` (XDG does not exist
-///      there; falling back to a relative `.` path is what produced the
-///      "Access is denied" failure when the daemon's CWD is a system dir).
+///   2. macOS: `<home>/Library/Application Support/com.mootx01.lattice/pool`,
+///      the same directory Swift resolves. A Mac runs both ports, so both must
+///      reduce into one writable `WordClassTable.json`; the pool is a
+///      machine-wide resource there, beside the install's folder rather than
+///      inside it.
+///   3. Linux and Windows: `<configuration>/lattice/pool`, where the
+///      configuration directory is the product identity's
+///      (`${XDG_DATA_HOME:-~/.local/share}/mootx01`, or
+///      `%LOCALAPPDATA%\com.mootx01.ce`). Swift has no target on either
+///      platform, so there is no second port to agree with, and the pool
+///      belongs in the one folder the install owns.
 ///
-/// the Windows branch is Rust-only since Swift has no Windows target).
+/// A relative result is the NO-TRUSTED-LOCATION sentinel: the home lookup
+/// failed. Both consumers fail closed on it (`default_submitter` returns the
+/// no-op submitter, `word_class_table::load_writable_table` falls back to the
+/// bundled table). Never write to, or load from, a relative result.
 pub fn default_pool_dir() -> PathBuf {
     // Priority 1: explicit env var.
     if let Ok(dir) = env::var("LATTICE_POOL_DIR") {
@@ -47,17 +97,18 @@ pub fn default_pool_dir() -> PathBuf {
             return PathBuf::from(dir);
         }
     }
-    // Priority 2: XDG_DATA_HOME (POSIX only; never set on Windows).
-    let base = if let Ok(xdg) = env::var("XDG_DATA_HOME") {
-        if !xdg.is_empty() {
-            PathBuf::from(xdg)
-        } else {
-            platform_data_base()
-        }
-    } else {
-        platform_data_base()
-    };
-    base.join("mootx01/lattice/pool")
+    #[cfg(target_os = "macos")]
+    {
+        apple_pool_directory(
+            &moot_product_identity::storage::process_home()
+                .join("Library")
+                .join("Application Support"),
+        )
+    }
+    #[cfg(not(target_os = "macos"))]
+    {
+        configured_pool_directory(&moot_product_identity::storage::configuration_directory())
+    }
 }
 
 /// Resolves the writable WordClassTable artifact the reducer merges into.
@@ -76,45 +127,6 @@ pub fn default_table_artifact() -> PathBuf {
     // for a root path; fall back to the pool dir itself in that degenerate case.
     let parent = pool_dir.parent().map(PathBuf::from).unwrap_or(pool_dir);
     parent.join("WordClassTable.json")
-}
-
-/// Returns the platform per-user data base directory used when no env override
-/// applies. POSIX: `$HOME/.local/share` (the XDG default when XDG_DATA_HOME is
-/// unset). Windows: `%LOCALAPPDATA%` (e.g. `C:\Users\X\AppData\Local`), matching
-/// the app's `core::paths::data_dir()`. If the relevant base var is unavailable,
-/// falls back to the current directory (a last resort that avoids panicking).
-fn platform_data_base() -> PathBuf {
-    #[cfg(target_os = "windows")]
-    {
-        // Windows has no XDG; %LOCALAPPDATA% is the per-user data root.
-        // USERPROFILE\AppData\Local is the fallback when LOCALAPPDATA is unset.
-        if let Some(local) = env::var("LOCALAPPDATA").ok().filter(|v| !v.is_empty()) {
-            return PathBuf::from(local);
-        }
-        return dirs_home()
-            .map(|h| h.join("AppData").join("Local"))
-            .unwrap_or_else(|| PathBuf::from("."));
-    }
-    #[cfg(not(target_os = "windows"))]
-    {
-        dirs_home()
-            .map(|h| h.join(".local/share"))
-            .unwrap_or_else(|| PathBuf::from("."))
-    }
-}
-
-/// Portable home-directory lookup — mirrors what the `dirs` crate does without
-/// introducing an external dependency (prohibited by C-1 doctrine). Windows
-/// exposes the home as `%USERPROFILE%`, not `$HOME`.
-fn dirs_home() -> Option<PathBuf> {
-    #[cfg(target_os = "windows")]
-    {
-        env::var("USERPROFILE").ok().map(PathBuf::from)
-    }
-    #[cfg(not(target_os = "windows"))]
-    {
-        env::var("HOME").ok().map(PathBuf::from)
-    }
 }
 
 // ─── Submitter factory ────────────────────────────────────────────────────────
@@ -138,8 +150,18 @@ pub fn local_dir_submitter(dir: PathBuf) -> Submitter {
 /// Returns a `Submitter` wired to the process-resolved default pool directory
 /// (`default_pool_dir()`). Resolves the directory once and captures it.
 ///
+/// If no trusted per-user location resolves, `default_pool_dir()` yields a
+/// relative path (the `PathBuf::from(".")` sentinel). Submissions are plaintext
+/// novel tokens, so writing them into whatever directory the process happens to
+/// be running in is a disclosure, not a fallback. Return the no-op submitter
+/// not configured.
+///
 pub fn default_submitter() -> Submitter {
-    local_dir_submitter(default_pool_dir())
+    let dir = default_pool_dir();
+    if !dir.is_absolute() {
+        return Box::new(|_| {});
+    }
+    local_dir_submitter(dir)
 }
 
 
@@ -149,12 +171,17 @@ pub fn default_submitter() -> Submitter {
 const MAX_POOL_FILES: usize = 500;
 
 fn write_submission(submission: &PoolSubmission, dir: &Path) {
+    // Enforcement point for the trusted-location rule: refuse a relative target
+    // however the submitter was built, including `local_dir_submitter` called
+    // directly. Pool files carry plaintext novel tokens; a relative dir resolves
+    // against the process CWD, which the process does not own.
+    if !dir.is_absolute() {
+        eprintln!("novel pool: refusing relative pool dir {:?}; submission discarded", dir);
+        return;
+    }
     // Create the directory if it does not exist yet.
     if let Err(e) = fs::create_dir_all(dir) {
-        eprintln!(
-            "novel pool: cannot create pool dir {:?}: {}",
-            dir, e
-        );
+        eprintln!("novel pool: cannot create pool dir {:?}: {}", dir, e);
         return;
     }
     // Cap check: count existing pool files and skip if at capacity.
@@ -240,9 +267,19 @@ mod tests {
             dir.is_absolute(),
             "default pool dir must be absolute, got {dir:?}"
         );
+        // One expected tail per platform rule. macOS resolves the Apple
+        // container so both ports reduce into one WordClassTable.json on a
+        // Mac; Linux and Windows resolve the install's own base directory.
+        let expected_tail = if cfg!(target_os = "macos") {
+            "com.mootx01.lattice/pool"
+        } else if cfg!(target_os = "windows") {
+            "com.mootx01.ce/lattice/pool"
+        } else {
+            "mootx01/lattice/pool"
+        };
         assert!(
-            dir.ends_with("mootx01/lattice/pool"),
-            "default pool dir must end with mootx01/lattice/pool, got {dir:?}"
+            dir.ends_with(expected_tail),
+            "default pool dir must end with {expected_tail}, got {dir:?}"
         );
     }
 
@@ -379,8 +416,10 @@ mod tests {
         assert_eq!(sub.entries.len(), POOL_SUBMIT_THRESHOLD);
         assert_eq!(sub.table_version, "1.0.0");
         assert_eq!(sub.entries[0].token, "novelword0");
-        assert_eq!(sub.entries[POOL_SUBMIT_THRESHOLD - 1].token,
-                   format!("novelword{}", POOL_SUBMIT_THRESHOLD - 1));
+        assert_eq!(
+            sub.entries[POOL_SUBMIT_THRESHOLD - 1].token,
+            format!("novelword{}", POOL_SUBMIT_THRESHOLD - 1)
+        );
 
         // Cleanup.
         let _ = fs::remove_dir_all(&tmp);

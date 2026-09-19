@@ -2,7 +2,7 @@
 # Conformance
 
 This document records the executable conformance surface shipped in
-`moot-semantics` `v1.0.32`, generated from canonical source commit `6fe29be84ff7ccdae2aaa0dcffb78ecada6076cb`.
+`moot-semantics` `v1.1.0`, generated from canonical source commit `79de0b6db03bcd8a1768e99dcab6fc20c44217d5`.
 It replaces the venue-bootstrap placeholder; package source is loaded.
 
 ## Release gates
@@ -23,7 +23,7 @@ its loaded packages pass; this inventory does not stand in for their output.
 | Package | Swift test sources | Rust test sources | Named conformance/vector evidence |
 |---|---:|---:|---:|
 | `AriaLexiconLib` | 5 | 0 | 0 |
-| `LatticeLib` | 24 | 14 | 10 |
+| `LatticeLib` | 25 | 17 | 10 |
 | `EideticLib` | 11 | 1 | 4 |
 
 ## Named agreement evidence

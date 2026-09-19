@@ -2,7 +2,7 @@
 # Publish Report
 
 Venue: `moot-semantics`
-Source commit: `6fe29be84ff7ccdae2aaa0dcffb78ecada6076cb`
+Source commit: `79de0b6db03bcd8a1768e99dcab6fc20c44217d5`
 
 ## Loaded Packages
 
@@ -49,6 +49,7 @@ Removed internal/process comment lines:
 - `packages/libs/LatticeLib/rust/src/novel_pool_submitter.rs`: 10 line(s)
 - `packages/libs/LatticeLib/rust/src/novel_token_cache.rs`: 8 line(s)
 - `packages/libs/LatticeLib/rust/src/pool_reducer.rs`: 7 line(s)
+- `packages/libs/LatticeLib/rust/src/qid_closure.rs`: 1 line(s)
 - `packages/libs/LatticeLib/rust/src/word_class.rs`: 3 line(s)
 - `packages/libs/LatticeLib/rust/src/word_class_table.rs`: 8 line(s)
 - `packages/libs/LatticeLib/rust/tests/code_test.rs`: 5 line(s)
@@ -61,6 +62,7 @@ Removed internal/process comment lines:
 
 Rewritten cross-venue Cargo dependencies:
 
+- packages/libs/LatticeLib/rust/Cargo.toml: `moot-product-identity` -> `codedaptive/moot-core`
 - packages/libs/LatticeLib/rust/Cargo.toml: `substrate-kernel` -> `codedaptive/moot-core`
 
 ## Notes
