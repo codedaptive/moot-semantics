@@ -4,73 +4,45 @@ Thanks for considering a contribution. EideticLib aims to be a small, determinis
 
 ## Where contributions land easily
 
-**Gazetteer term improvements.** Adding terms (single or multi-word) to existing UDC codes in `Sources/EideticLib/Resources/UDCSchedule.json`, especially terms that catch real-world morphological variants. Open a PR with the terms added; the conformance tests will tell you if anything broke.
+**Cross-language conformance vectors.** New entries in `Tests/SharedVectors/` (`lookup_vectors.json`, `grammar_vectors.json`, `segmenter_vectors.json`, `code_state_vectors.json`, `word_class_vectors.json`) that cover edge cases are welcome. Add the vector, run both ports, and check that both agree. `lookup_vectors.json` is regenerated with `make regen-lookup-vectors`.
 
-**UDC depth-3 expansion.** The v0.1 schedule has 198 depth-3 codes; the full UDC Summary has roughly 1000. Filling in coverage for high-traffic subdivisions is welcome. Each new code needs a label, description, parent reference, and gazetteer terms. The CC-BY-SA boundary covers schedule additions automatically.
+**Tests.** A Rust test carries the snake_case form of its Swift twin's function name, or the shared-vector id when it is vector-driven.
 
-**Wikidata subset refinement.** The Section A entries (UDC anchors) are the highest-leverage targets: each one is the canonical Wikidata concept for a UDC code, and getting them right makes the resolver's output more authoritative. If you find a Section A entry that's anchored to a wrong or obscure Q-ID, open a PR with the corrected Q-ID and a short justification.
-
-**Cross-language conformance vectors.** New entries in `Tests/SharedVectors/lookup_vectors.json` that cover edge cases or morphology patterns are welcome. Add the vector, run both ports, paste the expected outputs.
-
-**Documentation.** README clarifications, API doc improvements (rustdoc and docc), and worked examples are easy to land.
+**Documentation.** README clarifications, API doc comments and worked examples are easy to land.
 
 ## Where contributions need discussion first
 
-**Algorithmic changes** to the tokenizer, normalizer, stemmer, gazetteer matcher, classifier, or resolver. These have stated specifications in the source (each module's leading comment), and changes need a conformance regression check. Open an issue first and we'll talk through the spec change before you write code.
+**Classification changes.** EideticLib holds no classification data or algorithm: the FDC lexicon, signatures, tokenizer, stemmer, normalizer and word classes belong to LatticeLib. A change to how a term classifies is a change there, not here.
 
-**New public API surface.** EideticLib's public surface is intentionally small (essentially `lookup`, the data types, and the resolver components). Adding to it expands the maintenance burden. Open an issue describing the use case; often there's a way to support what you need without growing the API.
+**New public API surface.** EideticLib's public surface is intentionally small (`lookup`, `warm`, the code grammar and state, the sentence splitter and the scored-anchor view). Adding to it expands the maintenance burden. Open an issue describing the use case; often there is a way to support what you need without growing the API. A public API change updates `EIDETICLIB_SPEC.md` and `EIDETICLIB_INTERFACE.md` in the same change.
 
-**New runtime dependencies.** Neither port pulls in unused crates or modules. New dependencies need justification; we prefer adding 20 lines of hand-written code to pulling in a 200KB transitive tree.
+**New runtime dependencies.** EideticLib depends on LatticeLib and nothing else in the repository, and on `serde` and `serde_json` in Rust. LatticeLib must never depend on EideticLib. New dependencies need justification.
 
 ## What doesn't fit
 
-**Phase 2 cache features** belong in the planned `gnomon-kit-cache` companion crate, not in the base kit. The base kit's deterministic-snapshot guarantee is load-bearing.
+**LLM-based resolution** of any kind. EideticLib is the offline-deterministic path by design; calls that need richer language understanding belong to a different layer.
 
-**LLM-based resolution** of any kind. EideticLib is the offline-deterministic path by design; calls that need richer language understanding should run against a different layer.
-
-**Locale-specific behavior.** v0.1 is English-only. If you need other languages, open an issue describing the scope; multi-language support is a Phase 3 conversation, not a single PR.
+**State or I/O.** No estate access, no network, no clock, no randomness. Every function is pure apart from LatticeLib's novel-token pool.
 
 ## Development setup
 
-Clone the repo. You'll need:
-
-- **Swift 5.9 or later** (Xcode 15 or higher, or the Swift toolchain on Linux)
-- **Rust stable** (1.70 or later)
-- **Python 3.10 or later** for the data assembly scripts in `tools/`
-
-The two ports are independent and can be built separately:
+Clone the repository. You need the Swift toolchain (Swift 6.2 or later, macOS 27) and stable Rust (1.75 or later). Build and test through make, from the repository root:
 
 ```bash
-# Swift
-swift build
-swift test
-
-# Rust
-cd rust
-cargo build
-cargo test
+make test-one DIR=packages/libs/EideticLib        # Swift package
+make test-one DIR=packages/libs/EideticLib/rust   # Rust crate
 ```
 
-The cross-language conformance test runs in both:
-
-```bash
-# Swift
-swift test --filter SharedVectorConformanceTests
-
-# Rust
-cd rust
-cargo test shared_vector_conformance
-```
+Both ports must pass. A change that touches the lookup path or the shared vectors also needs the consumers that pin it re-tested (NeuronKit at least); a change to `sentences` needs CorpusKit.
 
 ## Pull request checklist
 
 Before opening a PR:
 
-1. Both ports build cleanly (`swift build` and `cargo build` from the right directories).
-2. Both test suites pass (`swift test` and `cargo test`).
-3. The cross-language conformance test passes in both languages.
-4. New code follows the existing style: leading doc comments that describe what the module does and why, not just what the functions are.
-5. No em-dashes in prose. The repo uses standard hyphens, parenthetical commas, or sentence breaks instead. This is a style choice across the project; please match it.
+1. Both ports build and their test suites pass.
+2. The shared vectors pass in both languages.
+3. New code follows the existing style: leading doc comments that describe what the module does and why, not just what the functions are.
+4. No em-dashes in prose. The repo uses standard hyphens, parenthetical commas, or sentence breaks instead. This is a style choice across the project; please match it.
 
 ## Voice
 

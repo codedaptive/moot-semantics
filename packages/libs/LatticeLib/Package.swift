@@ -4,16 +4,18 @@
 //
 // LatticeLib is the lattice/classification library: the FDC
 // (Frame-Directed Classification) engine and the shared text
-// primitives. It is a library, not a kit. It imports no substrate kit.
-// AriaMcpKit, apps/moot-mgr, and tools/seed-generator, among others.
+// primitives. The LatticeLib product depends on the in-repo libraries
+// MootProductIdentity, SubstrateML and SubstrateKernel, and on no kit.
+// The lattice classifier's providers (GLiClass inference on Core AI and its
+// host registration) are the separate package in swift-providers/.
 
 import PackageDescription
 
 let package = Package(
     name: "LatticeLib",
     platforms: [
-        .macOS(.v26),
-        .iOS(.v26),
+        .macOS("27.0"),
+        .iOS("27.0"),
     ],
     products: [
         .library(
@@ -22,8 +24,9 @@ let package = Package(
         ),
     ],
     dependencies: [
-        // SubstrateML provides EigenvalueCentrality (LexRank) and FloatSimHash
-        // (signature fingerprint). Substrate math is the right home for these.
+        .package(name: "MootProductIdentity", path: "../MootProductIdentity"),
+        // SubstrateML provides EigenvalueCentrality, which LexRank uses.
+        // Substrate math is the right home for it.
         .package(path: "../SubstrateML"),
         // The semantic artifact loader verifies its pinned SHA-256 through the
         // shared substrate primitive before accepting model bytes.
@@ -33,6 +36,7 @@ let package = Package(
         .target(
             name: "LatticeLib",
             dependencies: [
+                .product(name: "MootProductIdentity", package: "MootProductIdentity"),
                 .product(name: "SubstrateML", package: "SubstrateML"),
                 .product(name: "SubstrateKernel", package: "SubstrateKernel"),
             ],

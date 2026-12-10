@@ -3,10 +3,10 @@
 
 This venue contains package source loaded by the public-library publisher.
 
-- Venue release: `v1.0.37`
+- Venue release: `v1.1.8`
 - Canonical source repository: `mootx01-ee`
-- Canonical source commit: `1ea9e910eb626806f4452aef03d063c04b60c82a`
-- Source snapshot date: `2026-07-30T12:57:52-05:00`
+- Canonical source commit: `6dac17f03e3e033884300a31343af7db37e3df74`
+- Source snapshot date: `2026-12-09T18:35:35-06:00`
 - Publisher: `scripts/lib_publish/publish-libraries.py`
 - Venue license: Apache-2.0, subject to any exception recorded in
   [`LICENSES_THIRD_PARTY.md`](LICENSES_THIRD_PARTY.md)
@@ -21,8 +21,6 @@ This venue contains package source loaded by the public-library publisher.
 
 | Artifact | Role | SHA-256 |
 |---|---|---|
-| [`packages/libs/LatticeLib/Resources/editorial/class_pins_v1.json`](../packages/libs/LatticeLib/Resources/editorial/class_pins_v1.json) | runtime/package resource | `f80f8427d10cd6d6e88945b30e275be5ad9657e00d5c59e99dcb5dd53c1b9557` |
-| [`packages/libs/LatticeLib/Resources/editorial/parent_pins_v1.json`](../packages/libs/LatticeLib/Resources/editorial/parent_pins_v1.json) | runtime/package resource | `fb37337756e94b368e1aa8ca72611f3bb2236b00bba3831a746e129342b7ee1b` |
 | [`packages/libs/LatticeLib/Sources/LatticeLib/Resources/FDCFrame.json`](../packages/libs/LatticeLib/Sources/LatticeLib/Resources/FDCFrame.json) | runtime/package resource | `901392c7ca97ea9fffd1424eb1986292f9e7ac63c0d4a9ecf0efad2b5e55beb8` |
 | [`packages/libs/LatticeLib/Sources/LatticeLib/Resources/FDCSemanticRanker.bin`](../packages/libs/LatticeLib/Sources/LatticeLib/Resources/FDCSemanticRanker.bin) | runtime/package resource | `138e42f09478db92ca261ad544e1f3143ce4b168d0e9f726dedd80614739d227` |
 | [`packages/libs/LatticeLib/Sources/LatticeLib/Resources/FDCSemanticRanker.json`](../packages/libs/LatticeLib/Sources/LatticeLib/Resources/FDCSemanticRanker.json) | runtime/package resource | `2306c14eb678e2893865c9ffcdb5df58e7cfc0393ba88edc6aa97c5e3dfc80c8` |
@@ -30,15 +28,24 @@ This venue contains package source loaded by the public-library publisher.
 | [`packages/libs/LatticeLib/Sources/LatticeLib/Resources/HMMTaggerModel.json`](../packages/libs/LatticeLib/Sources/LatticeLib/Resources/HMMTaggerModel.json) | runtime/package resource | `63e69d8880f8c8321d5f0b75b842cb66c2b829c6d62df5f6fb4d266909c3a46e` |
 | [`packages/libs/LatticeLib/Sources/LatticeLib/Resources/Lexicon.json`](../packages/libs/LatticeLib/Sources/LatticeLib/Resources/Lexicon.json) | runtime/package resource | `35217f50986823db2fb27bbf174161034d041a0d0e1da7622c9820dbedc06548` |
 | [`packages/libs/LatticeLib/Sources/LatticeLib/Resources/QIDClosureEdges.json`](../packages/libs/LatticeLib/Sources/LatticeLib/Resources/QIDClosureEdges.json) | runtime/package resource | `ad630a8d671e65742d7a0c0dd1fcb01345c94d1bb32381ab80a760ff5f143216` |
+| [`packages/libs/LatticeLib/Sources/LatticeLib/Resources/QIDFacts.json`](../packages/libs/LatticeLib/Sources/LatticeLib/Resources/QIDFacts.json) | runtime/package resource | `20d1b72c4dccb2f72be6cb7068549d7c869b80d1b1a92e7a4e69722c80a11777` |
 | [`packages/libs/LatticeLib/Sources/LatticeLib/Resources/SnowballEnglish.json`](../packages/libs/LatticeLib/Sources/LatticeLib/Resources/SnowballEnglish.json) | runtime/package resource | `2c3ac2aedf2f263e9c95b388e6ec4014041a5a1b1c7d60e8b417cb1f4c9d5ae6` |
 | [`packages/libs/LatticeLib/Sources/LatticeLib/Resources/WordClassTable.json`](../packages/libs/LatticeLib/Sources/LatticeLib/Resources/WordClassTable.json) | runtime/package resource | `5bc0ae1616778e8314b06fcbe3e445e8531934ae82d35102990eff6edd066eba` |
+| [`packages/libs/LatticeLib/Tests/Conformance/gliclass_prompt_ids_v1.json`](../packages/libs/LatticeLib/Tests/Conformance/gliclass_prompt_ids_v1.json) | test/conformance vector | `6e90f186143d2df41cb469ef4adb6662e3ccdd685591e3b07609938b30f32cd2` |
+| [`packages/libs/LatticeLib/Tests/Conformance/gliclass_selector_v1.json`](../packages/libs/LatticeLib/Tests/Conformance/gliclass_selector_v1.json) | test/conformance vector | `6f3886ebfcdbe2abe7ce5ddddaf2ad04cc54a3d44c899833e02f4f6e7fc1b56f` |
+| [`packages/libs/LatticeLib/Tests/Conformance/gliclass_tokenizer_v1.json`](../packages/libs/LatticeLib/Tests/Conformance/gliclass_tokenizer_v1.json) | test/conformance vector | `879c2bc610c79b03a3fb72e1e80b6d966615b957bdaedf137f1e87270c90935b` |
 | [`packages/libs/LatticeLib/rust/tests/fixtures/fdc_code_language_conformance.json`](../packages/libs/LatticeLib/rust/tests/fixtures/fdc_code_language_conformance.json) | test/conformance vector | `5681432bdb5b2c94cef8b4a51277cf61a94cf49795ef5e2a616cb72b62033a0c` |
-| [`packages/libs/LatticeLib/rust/tests/fixtures/fdc_conformance.json`](../packages/libs/LatticeLib/rust/tests/fixtures/fdc_conformance.json) | test/conformance vector | `078519a64c4a55a375ec6c7f689110d0b9b13bc27b0c99cacd7838aff02437ac` |
+| [`packages/libs/LatticeLib/rust/tests/fixtures/fdc_conformance.json`](../packages/libs/LatticeLib/rust/tests/fixtures/fdc_conformance.json) | test/conformance vector | `6194b4e95cc0e5f993a0735ce816fd0a8f3bbbf9af43c46127b20ca38088a62d` |
+| [`packages/libs/LatticeLib/rust/tests/fixtures/fdc_matcher_build_parity.json`](../packages/libs/LatticeLib/rust/tests/fixtures/fdc_matcher_build_parity.json) | test/conformance vector | `fff29d7fce1ff8614ef950205c075328cec86fed5f1369063a6f9bd37a52c88c` |
 | [`packages/libs/LatticeLib/rust/tests/fixtures/fdc_semantic_conformance.json`](../packages/libs/LatticeLib/rust/tests/fixtures/fdc_semantic_conformance.json) | test/conformance vector | `257705b1ba3fbcd9218be26ef3b7bf2ccf9985b78e5b0e72faa45d93c98cc765` |
 | [`packages/libs/LatticeLib/rust/tests/fixtures/normalize_conformance.json`](../packages/libs/LatticeLib/rust/tests/fixtures/normalize_conformance.json) | test/conformance vector | `e5a9be99547a49346ad5afcd6fe28c58ea2587ae73b5a3c8cf715afc20da9cf3` |
 | [`packages/libs/LatticeLib/rust/tests/fixtures/tag_conformance.json`](../packages/libs/LatticeLib/rust/tests/fixtures/tag_conformance.json) | test/conformance vector | `26bef23eb4485079f6a9dda4212017377913a890ecd38e03666eaf56993038e9` |
-| [`packages/libs/EideticLib/Tests/SharedVectors/lookup_vectors.json`](../packages/libs/EideticLib/Tests/SharedVectors/lookup_vectors.json) | test/conformance vector | `f63a3680f34c46e5bd464d812ec0f99cf4517d2240cce7ac335ac3e2d3c07921` |
-| [`packages/libs/EideticLib/Tests/SharedVectors/word_class_vectors.json`](../packages/libs/EideticLib/Tests/SharedVectors/word_class_vectors.json) | test/conformance vector | `b2eff7e9e9dca0410c7de8f71e264742075fd2136e7df66835984799c89928cb` |
+| [`packages/libs/LatticeLib/rust/tests/fixtures/word_class_vectors.json`](../packages/libs/LatticeLib/rust/tests/fixtures/word_class_vectors.json) | test/conformance vector | `fa783202fd2f98a34b113c22c08d8e0a50055d7759ab8db1a2145e624c28c098` |
+| [`packages/libs/EideticLib/Tests/SharedVectors/code_state_vectors.json`](../packages/libs/EideticLib/Tests/SharedVectors/code_state_vectors.json) | test/conformance vector | `7abdb828461f1fdcbda13116eb2271803a0a0615052d593a5b286c28d642208f` |
+| [`packages/libs/EideticLib/Tests/SharedVectors/grammar_vectors.json`](../packages/libs/EideticLib/Tests/SharedVectors/grammar_vectors.json) | test/conformance vector | `689fab23e6383198492ae33e8cec8c32cd981f0a3141ce6f406fd4977d705143` |
+| [`packages/libs/EideticLib/Tests/SharedVectors/lookup_vectors.json`](../packages/libs/EideticLib/Tests/SharedVectors/lookup_vectors.json) | test/conformance vector | `daf2e39f30a895128db4ee7b99bf74d7a3f23eb00702e175de4f32b4c95a367b` |
+| [`packages/libs/EideticLib/Tests/SharedVectors/segmenter_vectors.json`](../packages/libs/EideticLib/Tests/SharedVectors/segmenter_vectors.json) | test/conformance vector | `dca6ce298b31e4e59fc9cf61879d821e4e3cf64c1fc593cdd7a9480ee5abb410` |
+| [`packages/libs/EideticLib/Tests/SharedVectors/word_class_vectors.json`](../packages/libs/EideticLib/Tests/SharedVectors/word_class_vectors.json) | test/conformance vector | `a16336435fc77fe4e0a6c694a56a4ba959fd2d1544d05c991b3055b1b50022f8` |
 
 Runtime/package resources and test vectors are distinguished in the inventory.
 

@@ -1,4 +1,4 @@
-// novel_token_tagger_choice_test.rs — Layer-2a: NovelTokenTaggerChoice in LatticeLib Rust
+// novel_token_tagger_choice_test.rs — NovelTokenTaggerChoice in LatticeLib Rust
 //
 // Selected HMM/choice smoke regressions:
 //   (a) NovelTokenTaggerChoice::default() is Hmm
@@ -24,10 +24,12 @@ fn novel_token_tagger_choice_default_is_hmm() {
 }
 
 // (b) word_class_with_tagger(.Hmm) on a novel -tion token classifies as Noun.
+// "xylophonation" is not in the bundled table; hmm-viterbi-3 -tion emission (obs 5):
 //   noun -3103, verb -6317. With noun-prior -643, verb-prior -1562, other-prior -1329:
 //   noun total -3746, verb total -7879, other total -7877. Noun wins.
 #[test]
 fn hmm_choice_novel_tion_token_is_noun() {
+    let _guard = crate::serial::shared_lock();
     let table = global_table();
     let result = table.word_class_with_tagger("xylophonation", NovelTokenTaggerChoice::Hmm);
     assert_eq!(
@@ -41,6 +43,7 @@ fn hmm_choice_novel_tion_token_is_noun() {
 // On Rust there is no NaturalLanguage framework, so NlTagger and Hmm must agree.
 #[test]
 fn nl_tagger_choice_falls_back_to_hmm_on_rust() {
+    let _guard = crate::serial::shared_lock();
     let table = global_table();
     let hmm_result = table.word_class_with_tagger("xylophonation", NovelTokenTaggerChoice::Hmm);
     let nlt_result = table.word_class_with_tagger("xylophonation", NovelTokenTaggerChoice::NlTagger);
@@ -54,6 +57,7 @@ fn nl_tagger_choice_falls_back_to_hmm_on_rust() {
 // "xylophonation" → stem → some form → noun per HMM → included in bag.
 #[test]
 fn build_bag_with_tagger_hmm_includes_novel_noun() {
+    let _guard = crate::serial::shared_lock();
     let table = global_table();
     let lexicon = CanonicalizationLexicon { version: "test".to_owned(), language: "en".to_owned(), entries: std::collections::HashMap::new() };
     let bag = build_bag_with_tagger(
@@ -69,6 +73,7 @@ fn build_bag_with_tagger_hmm_includes_novel_noun() {
 // (e) build_bag_with_tagger(.Hmm) is deterministic.
 #[test]
 fn build_bag_with_tagger_hmm_is_deterministic() {
+    let _guard = crate::serial::shared_lock();
     let table = global_table();
     let lexicon = CanonicalizationLexicon { version: "test".to_owned(), language: "en".to_owned(), entries: std::collections::HashMap::new() };
     let bag1 = build_bag_with_tagger(
@@ -89,9 +94,10 @@ fn build_bag_with_tagger_hmm_is_deterministic() {
 }
 
 // (f) HMM conformance regression: the -ing suffix → Verb path still works.
-// This mirrors the HMM cross-port conformance tested by tag_conformance.json.
+// The shared tag vectors in tag_conformance.json cover the same HMM path.
 #[test]
 fn hmm_conformance_regression_ing_is_verb() {
+    let _guard = crate::serial::shared_lock();
     let table = global_table();
     let result = table.word_class_with_tagger("zorbilating", NovelTokenTaggerChoice::Hmm);
     assert_eq!(result, WordClass::Verb, "HMM -ing suffix should classify as Verb");
@@ -100,6 +106,7 @@ fn hmm_conformance_regression_ing_is_verb() {
 // (g) HMM conformance regression: empty token → Other.
 #[test]
 fn hmm_conformance_regression_empty_is_other() {
+    let _guard = crate::serial::shared_lock();
     let table = global_table();
     let result = table.word_class_with_tagger("", NovelTokenTaggerChoice::Hmm);
     assert_eq!(result, WordClass::Other, "empty token must be Other");

@@ -11,10 +11,12 @@ let package = Package(
     products: [
         .library(name: "AriaLexiconLib", targets: ["AriaLexiconLib"]),
         .library(name: "EideticLib", targets: ["EideticLib"]),
-        .library(name: "LatticeLib", targets: ["LatticeLib"])
+        .library(name: "LatticeLib", targets: ["LatticeLib"]),
+        .library(name: "LatticeLibProviders", targets: ["LatticeLibProviders"])
     ],
     dependencies: [
-        .package(url: "https://github.com/codedaptive/moot-core.git", exact: "1.0.37")
+        .package(url: "https://github.com/codedaptive/moot-core.git", exact: "1.1.8"),
+        .package(url: "https://github.com/codedaptive/moot-system.git", exact: "1.1.8")
     ],
     targets: [
         .target(
@@ -40,7 +42,7 @@ let package = Package(
         ),
         .target(
             name: "LatticeLib",
-            dependencies: [.product(name: "SubstrateML", package: "moot-core"), .product(name: "SubstrateKernel", package: "moot-core")],
+            dependencies: [.product(name: "MootProductIdentity", package: "moot-core"), .product(name: "SubstrateML", package: "moot-core"), .product(name: "SubstrateKernel", package: "moot-core")],
             path: "packages/libs/LatticeLib/Sources/LatticeLib",
             resources: [.process("Resources")]
         ),
@@ -48,6 +50,21 @@ let package = Package(
             name: "LatticeLibTests",
             dependencies: ["LatticeLib"],
             path: "packages/libs/LatticeLib/Tests/LatticeLibTests"
+        ),
+        .target(
+            name: "LatticeLibProviders",
+            dependencies: ["LatticeLib", .product(name: "ModelRuntimeKit", package: "moot-system"), .product(name: "ModelRuntimeKitProviders", package: "moot-system")],
+            path: "packages/libs/LatticeLib/swift-providers/Sources/LatticeLibProviders"
+        ),
+        .testTarget(
+            name: "LatticeLibProvidersTests",
+            dependencies: ["LatticeLibProviders", .product(name: "ModelRuntimeKit", package: "moot-system")],
+            path: "packages/libs/LatticeLib/swift-providers/Tests/LatticeLibProvidersTests"
+        ),
+        .testTarget(
+            name: "LatticeLibProvidersIntegrationTests",
+            dependencies: ["LatticeLibProviders", .product(name: "ModelRuntimeKit", package: "moot-system"), .product(name: "ModelRuntimeKitProviders", package: "moot-system")],
+            path: "packages/libs/LatticeLib/swift-providers/Tests/Integration/LatticeLibProvidersIntegrationTests"
         )
     ]
 )

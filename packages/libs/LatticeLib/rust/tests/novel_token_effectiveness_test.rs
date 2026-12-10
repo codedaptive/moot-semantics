@@ -1,10 +1,11 @@
 // novel_token_effectiveness_test.rs — Force-tests for novel-token learning
 //
-// Port of NovelTokenEffectivenessTests.swift. Proves the novel-token learning
-// loop is EFFECTIVE end-to-end (cookbook §1.3/§2.2/§10).
+// Proves the novel-token learning loop is EFFECTIVE end-to-end
+// (cookbook §1.3/§2.2/§10).
 //
 // LOOP EDGES:
 //
+//   WRITE EDGE: pool submission JSON written directly via `write_pool_file`
 //               (these are force-tests; threshold accumulation via
 //               NovelTokenCache is exercised separately) → pool_reduce seeds
 //               writable artifact + merges token → artifact updated.
@@ -17,10 +18,11 @@
 // calling `load_with_precedence` directly against the writable artifact path
 // (simulating a fresh-process load). Live in-session swap is a separate, shipped
 // path (`swap_global_table`), covered by live_table_swap_test.rs; the
-// cross-reload read tested here is its own still-valid path, not a substitute
-// for it.
+// cross-reload read tested here is a separate path, not a substitute for it.
 //
+// Force-test contract:
 //   - novel token absent from bundled table (precondition).
+//   - pool submission → reduce → seeds-if-absent + merges + writes artifact.
 //   - load_with_precedence on artifact path → token NOW classified (learned).
 //   - writable artifact seeded when absent (no TableReadFailed).
 //   - bundled fallback when no writable artifact.
@@ -53,13 +55,10 @@ fn read_table(path: &Path) -> TableArtifact {
     serde_json::from_slice(&data).expect("decode table")
 }
 
-/// Process-unique counter for temp-dir nonces.
-///
-/// Using an atomic counter instead of SystemTime nanoseconds because the wall
-/// clock resolution is not guaranteed to be sub-nanosecond across all CI
-/// targets. An atomic counter is monotonically unique within the process
-/// regardless of timer resolution, eliminating any temp-dir collision when
-/// tests run in parallel.
+/// Process-local counter for temp-dir nonces, independent of clock resolution.
+/// The directory name pairs this counter with the PID so nextest's separate
+/// test processes (and worktrees sharing $TMPDIR) cannot collide when each
+/// process starts its counter at zero.
 static NONCE: AtomicU64 = AtomicU64::new(0);
 
 fn nonce() -> u64 {
@@ -67,9 +66,11 @@ fn nonce() -> u64 {
 }
 
 /// Creates a temp directory, writes no table (absent = fresh), returns (pool_dir, artifact_path).
-/// Caller must call `fs::remove_dir_all` on the returned base.
+/// Callers run the test body inside `defer_cleanup` on the artifact's parent
+/// (the base dir), which removes it whether the body passes or panics.
 fn setup_fresh() -> (PathBuf, PathBuf) {
-    let base = std::env::temp_dir().join(format!("lattice_eff_{}", nonce()));
+    // PID + counter: the counter restarts at zero in every test process.
+    let base = std::env::temp_dir().join(format!("lattice_eff_{}_{}", std::process::id(), nonce()));
     let _ = fs::remove_dir_all(&base);
     fs::create_dir_all(&base).expect("create base");
     let pool_dir = base.join("pool");
@@ -77,6 +78,7 @@ fn setup_fresh() -> (PathBuf, PathBuf) {
     (pool_dir, artifact_path)
 }
 
+/// Writes a pool submission JSON file to `dir` with the given name.
 fn write_pool_file(dir: &Path, name: &str, entries: Vec<(&str, &str)>, table_version: &str) {
     fs::create_dir_all(dir).expect("create pool dir");
     let pool_entries: Vec<PoolEntry> = entries
@@ -117,6 +119,7 @@ fn end_to_end_novel_token_learned() {
         // No artifact yet.
         assert!(!artifact_path.exists(), "precondition: no artifact file");
 
+        // Write pool submission containing "quasar" as NOUN.
         let tv = bundled_table_version();
         write_pool_file(
             &pool_dir,
@@ -182,6 +185,7 @@ fn seed_if_absent_creates_artifact() {
     defer_cleanup(&base, || {
         let tv = bundled_table_version();
 
+        // Pool submission so reduce has something to do.
         write_pool_file(&pool_dir, "pool_seed.json", vec![("magnetar", "NOUN")], &tv);
 
         // Confirm artifact is absent before reduce.
@@ -340,7 +344,7 @@ fn word_class_via_fresh_table_load() {
         let cache = table_load_with_precedence(&artifact_path)
             .expect("load_with_precedence must return cache");
 
-        // wordClass logic: verb-first, then noun (matches word_class_table.rs WordClassTableCache::word_class).
+        // wordClass logic: verb-first, then noun (matches word_class_table/word_class_table_cache_impl.rs WordClassTableCache::word_class).
         use lattice_lib::WordClass;
         let resolved = if cache.verb_set.contains("brachiosaurus") {
             WordClass::Verb

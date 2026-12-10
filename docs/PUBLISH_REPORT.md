@@ -2,7 +2,7 @@
 # Publish Report
 
 Venue: `moot-semantics`
-Source commit: `1ea9e910eb626806f4452aef03d063c04b60c82a`
+Source commit: `6dac17f03e3e033884300a31343af7db37e3df74`
 
 ## Loaded Packages
 
@@ -14,53 +14,28 @@ Source commit: `1ea9e910eb626806f4452aef03d063c04b60c82a`
 
 Removed internal audit files:
 
-- None
+- `packages/libs/AriaLexiconLib/AGENTS.md`
+- `packages/libs/AriaLexiconLib/AGENTS_CHANGELOG.md`
+- `packages/libs/EideticLib/AGENTS.md`
+- `packages/libs/EideticLib/AGENTS_CHANGELOG.md`
+- `packages/libs/LatticeLib/AGENTS.md`
+- `packages/libs/LatticeLib/AGENTS_CHANGELOG.md`
+- `packages/libs/AriaLexiconLib/CLAUDE.md`
+- `packages/libs/EideticLib/CLAUDE.md`
 
 Removed internal/process comment lines:
 
-- `packages/libs/EideticLib/Sources/EideticLib/EideticLib.swift`: 1 line(s)
-- `packages/libs/EideticLib/Tests/EideticLibTests/WordClassTaggerTests.swift`: 3 line(s)
-- `packages/libs/EideticLib/rust/src/lattice_code_state.rs`: 15 line(s)
-- `packages/libs/EideticLib/rust/src/lib.rs`: 9 line(s)
-- `packages/libs/EideticLib/rust/src/segmenter.rs`: 11 line(s)
-- `packages/libs/LatticeLib/Package.swift`: 1 line(s)
-- `packages/libs/LatticeLib/Sources/LatticeLib/FDCFrame.swift`: 1 line(s)
-- `packages/libs/LatticeLib/Sources/LatticeLib/FDCMatcher.swift`: 2 line(s)
-- `packages/libs/LatticeLib/Sources/LatticeLib/FDCRuntime.swift`: 4 line(s)
-- `packages/libs/LatticeLib/Sources/LatticeLib/HMMTagger.swift`: 4 line(s)
-- `packages/libs/LatticeLib/Sources/LatticeLib/NovelPoolSubmitter.swift`: 4 line(s)
-- `packages/libs/LatticeLib/Sources/LatticeLib/NovelTokenCache.swift`: 4 line(s)
+- `packages/libs/AriaLexiconLib/Package.swift`: 1 line(s)
+- `packages/libs/EideticLib/rust/src/segmenter.rs`: 1 line(s)
 - `packages/libs/LatticeLib/Sources/LatticeLib/NovelTokenTaggerChoice.swift`: 1 line(s)
-- `packages/libs/LatticeLib/Sources/LatticeLib/PoolReducer.swift`: 8 line(s)
-- `packages/libs/LatticeLib/Sources/LatticeLib/WordClassTable.swift`: 1 line(s)
-- `packages/libs/LatticeLib/Sources/LatticeLib/WordClassTagger.swift`: 3 line(s)
-- `packages/libs/LatticeLib/Tests/LatticeLibTests/NovelPoolSubmitterTests.swift`: 5 line(s)
-- `packages/libs/LatticeLib/Tests/LatticeLibTests/NovelTokenCacheTests.swift`: 4 line(s)
-- `packages/libs/LatticeLib/Tests/LatticeLibTests/NovelTokenEffectivenessTests.swift`: 6 line(s)
-- `packages/libs/LatticeLib/Tests/LatticeLibTests/NovelTokenTaggerChoiceTests.swift`: 1 line(s)
-- `packages/libs/LatticeLib/Tests/LatticeLibTests/PoolReducerTests.swift`: 9 line(s)
-- `packages/libs/LatticeLib/Tests/LatticeLibTests/QIDClosureTests.swift`: 1 line(s)
-- `packages/libs/LatticeLib/Tests/LatticeLibTests/WordClassSeedTests.swift`: 6 line(s)
-- `packages/libs/LatticeLib/rust/src/code.rs`: 2 line(s)
-- `packages/libs/LatticeLib/rust/src/concept_bag.rs`: 3 line(s)
-- `packages/libs/LatticeLib/rust/src/fdc_matcher.rs`: 19 line(s)
-- `packages/libs/LatticeLib/rust/src/fdc_runtime.rs`: 9 line(s)
-- `packages/libs/LatticeLib/rust/src/lib.rs`: 1 line(s)
-- `packages/libs/LatticeLib/rust/src/novel_pool_submitter.rs`: 10 line(s)
-- `packages/libs/LatticeLib/rust/src/novel_token_cache.rs`: 8 line(s)
-- `packages/libs/LatticeLib/rust/src/pool_reducer.rs`: 7 line(s)
-- `packages/libs/LatticeLib/rust/src/word_class.rs`: 3 line(s)
-- `packages/libs/LatticeLib/rust/src/word_class_table.rs`: 8 line(s)
-- `packages/libs/LatticeLib/rust/tests/code_test.rs`: 5 line(s)
-- `packages/libs/LatticeLib/rust/tests/fdc_interning_golden_test.rs`: 1 line(s)
-- `packages/libs/LatticeLib/rust/tests/novel_token_effectiveness_test.rs`: 6 line(s)
-- `packages/libs/LatticeLib/rust/tests/novel_token_tagger_choice_test.rs`: 1 line(s)
-- `packages/libs/LatticeLib/rust/tests/pool_reducer_conflict_tests.rs`: 1 line(s)
+- `packages/libs/LatticeLib/rust/src/word_class/novel_token_tagger_choice.rs`: 1 line(s)
 
 ## Dependency Rewrites
 
 Rewritten cross-venue Cargo dependencies:
 
+- packages/libs/LatticeLib/rust-providers/Cargo.toml: `model-runtime-kit` -> `codedaptive/moot-system`
+- packages/libs/LatticeLib/rust/Cargo.toml: `moot-product-identity` -> `codedaptive/moot-core`
 - packages/libs/LatticeLib/rust/Cargo.toml: `substrate-kernel` -> `codedaptive/moot-core`
 
 ## Notes

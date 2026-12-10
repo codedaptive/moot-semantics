@@ -3,14 +3,13 @@
 // Tests for NovelTokenCache, PoolEntry, PoolSubmission, and the WordClass pool
 // tag extension (cookbook §2.2, §2.3, canonical §3 Step 1).
 //
-// These tests are the canonical behavioral specification for the submit-and-purge
-// cycle. The Rust port (novel_token_cache.rs) mirrors this suite with identical
-// test semantics so both ports are verified against the same contract.
+// These tests are the behavioral specification for the submit-and-purge cycle.
 
 import Foundation
 import Testing
 @testable import LatticeLib
 
+// ─── Thread-safe submission collector ────────────────────────────────────────
 //
 // The NovelTokenCache.Submitter closure is @Sendable (required because
 // NovelTokenCache is @unchecked Sendable and captures it). To record
@@ -64,6 +63,7 @@ struct PoolEntryTests {
     }
 }
 
+// ─── PoolSubmission ───────────────────────────────────────────────────────────
 
 @Suite("PoolSubmission")
 struct PoolSubmissionTests {
@@ -151,11 +151,11 @@ struct NovelTokenCacheTests {
             taggerVersion: "15.0.0",
             submitter: { collector.append($0) }
         )
-        // Record 49 tokens — one below the threshold.
         for i in 0..<49 {
             cache.record(token: "noveltoken\(i)", wordClass: .other)
         }
         #expect(cache.count == 49)
+        #expect(collector.count == 0, "no submission must occur before reaching the threshold")
     }
 
     @Test("POOL_SUBMIT_THRESHOLD is 50")
@@ -196,7 +196,6 @@ struct NovelTokenCacheTests {
         #expect(sub.tableVersion == "v2.0")
         #expect(sub.platform == "apple")
         #expect(sub.taggerVersion == "16.1.0")
-        // Every entry should carry the VERB tag.
         #expect(sub.entries.allSatisfy { $0.tag == "VERB" })
     }
 
@@ -214,7 +213,6 @@ struct NovelTokenCacheTests {
         }
         #expect(collector.count == 1)
         #expect(cache.count == 0)
-        // Second batch should accumulate fresh.
         for i in 0..<NovelTokenCache.poolSubmitThreshold {
             cache.record(token: "batch2_\(i)", wordClass: .other)
         }
@@ -234,7 +232,6 @@ struct NovelTokenCacheTests {
         cache.record(token: "alpha", wordClass: .noun)
         cache.record(token: "beta", wordClass: .verb)
         #expect(cache.count == 2)
-        // Fill up to the threshold with remaining entries.
         for i in 0..<(NovelTokenCache.poolSubmitThreshold - 2) {
             cache.record(token: "filler\(i)", wordClass: .other)
         }
@@ -258,7 +255,6 @@ struct NovelTokenCacheTests {
         for i in 0..<NovelTokenCache.poolSubmitThreshold {
             cache.record(token: "x\(i)", wordClass: .other)
         }
-        // After drain, count resets.
         #expect(cache.count == 0)
     }
 }

@@ -5,9 +5,13 @@ members = [
     "packages/libs/AriaLexiconLib/rust",
     "packages/libs/EideticLib/rust",
     "packages/libs/LatticeLib/rust",
+    "packages/libs/LatticeLib/rust-providers",
 ]
 
 [workspace.package]
 edition = "2021"
 license = "Apache-2.0"
 repository = "https://github.com/codedaptive/moot-semantics"
+
+[workspace.dependencies]
+serde_json = { version = "1", features = ["float_roundtrip"] }

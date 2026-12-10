@@ -1,46 +1,33 @@
 # Installing EideticLib
 
-Until `crates.io` and Swift Package Index publication, depend on EideticLib directly from the repository.
+EideticLib is not published to `crates.io` or a Swift package registry. It lives in the MOOTx01 repository at `packages/libs/EideticLib` and depends on LatticeLib at `packages/libs/LatticeLib`, which must sit beside it.
 
 ## Rust
 
-### Via git
+The crate is `eidetic-lib` (library `eidetic_lib`), at `packages/libs/EideticLib/rust`. Depend on it by path:
 
 ```toml
 [dependencies]
-gnomon-kit = { git = "https://github.com/bob-codedaptive/gnomon-kit", tag = "v0.1.0" }
+eidetic-lib = { path = "../EideticLib/rust" }
 ```
 
-### Via local path
-
-```toml
-[dependencies]
-gnomon-kit = { path = "../gnomon-kit/rust" }
-```
-
-The Rust crate lives at `rust/` inside the repository (the workspace root carries the Swift package; the Rust crate is a sibling).
+The crate itself depends on `lattice-lib` at `../../LatticeLib/rust`.
 
 ## Swift
 
-### Via Swift Package Manager (git)
+The package is `EideticLib`, at `packages/libs/EideticLib`. Depend on it by path:
 
 ```swift
-.package(
-    url: "https://github.com/bob-codedaptive/gnomon-kit",
-    from: "0.1.0"
-),
+.package(path: "../EideticLib"),
 ```
 
-then add `"EideticLib"` to your target's dependencies.
+then add `"EideticLib"` to your target's dependencies and `import EideticLib`. The package depends on `../LatticeLib`.
 
-### Via local path
+## Build and test
 
-```swift
-.package(path: "../gnomon-kit"),
+Use the repository's make targets from the repository root, not bare `swift` or `cargo`:
+
+```bash
+make test-one DIR=packages/libs/EideticLib        # Swift package
+make test-one DIR=packages/libs/EideticLib/rust   # Rust crate
 ```
-
-## Once published
-
-When the package is on `crates.io`, the README's standard `gnomon-kit = "0.1"` form will work. Same for Swift Package Index registry-based discovery.
-
-Until then, the git or path forms above are the supported paths.

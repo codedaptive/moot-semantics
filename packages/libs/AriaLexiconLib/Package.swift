@@ -1,23 +1,18 @@
 // swift-tools-version: 6.2
 //
-// AriaLexicon, the reified ARIA grammar. One noun, nine verbs, four
-// adjectives, and the verb-noun acceptance matrix, as data. No
-// behavior. This is the vocabulary every MOOTx01 kit and every ARIA
-// surface conforms to, so the Swift and Rust ports can be checked for
-// agreement on the words themselves. The canonical statement is
-// ARIA_LEXICON.md; this module makes it first-class in code.
+// AriaLexiconLib: the ARIA grammar as data. One noun, nine verbs, four
+// adjective categories, and the verb-noun acceptance matrix. Pure lookups over that fixed vocabulary; what a
+// verb does belongs to its consumers. The prose statement of the grammar is ARIA_LEXICON.md.
 //
-// Foundational: depends on nothing. It sits above SubstrateLib and
-// PersistenceKit and below LocusKit, VectorKit, and CorpusKit, because every
-// one of them conforms to it.
+// Depends on no other package. Consumers take their vocabulary from this
 
 import PackageDescription
 
 let package = Package(
     name: "AriaLexiconLib",
     platforms: [
-        .macOS(.v26),
-        .iOS(.v26),
+        .macOS("27.0"),
+        .iOS("27.0"),
     ],
     products: [
         .library(

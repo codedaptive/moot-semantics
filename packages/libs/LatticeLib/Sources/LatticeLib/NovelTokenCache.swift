@@ -1,4 +1,5 @@
 // NovelTokenCache.swift
+// Over 150 lines: `record`, `count`, `watch` and `wasRecorded` read the lock-guarded private state.
 //
 // The local accumulation cache for novel-token tags (cookbook §2.2,
 // §2.3, canonical §3 Step 1). When a token is not in the static
@@ -8,75 +9,21 @@
 // threshold are kept indefinitely at negligible cost and are NOT aged
 // or cleaned up (canonical §3 Step 1).
 //
+// Submission is fire-and-forget: no retry obligation, never on the hot
 // path of a wordClass call's return value (it does not change the
 // returned WordClass). The submitter closure is injected so tests can
 // assert the drain without a network call; the bare-init default is a
 // no-op (explicit fallback for tests and isolated construction). The
-// production shared cache in `WordClassTagger` is wired to
-// `NovelPoolSubmitter.makeDefault()` (cookbook §2.2).
+// production shared cache in `LatticeLib` is wired to
+// `NovelPoolSubmitter.makeDefault(now:)` when opted in (cookbook §2.2).
 //
 // Snapshot-date purge: on ingesting a newer WordClassTable, a device
 // purges accumulation predating the new table's snapshot_date
-// (cookbook §1.3, §2.2; canonical §3). That purge is driven by table
-// distribution (a later mission); this type owns the in-process
+// (cookbook §1.3, §2.2; canonical §2). That purge is driven by table
+// distribution; this type owns the in-process
 // accumulate-and-submit half of the cycle.
 
 import Foundation
-
-/// One entry in a pool submission: a token and the tag the platform
-/// tagger assigned it. The `tag` is the uppercase Penn-style form
-/// (`"NOUN"` / `"VERB"` / `"OTHER"`) per the wire format (cookbook
-/// §2.3).
-public struct PoolEntry: Equatable, Sendable, Codable {
-    public let token: String
-    public let tag: String
-
-    public init(token: String, tag: String) {
-        self.token = token
-        self.tag = tag
-    }
-}
-
-/// validates `tableVersion` against the current shipping table and
-/// discards submissions made against a stale table version.
-public struct PoolSubmission: Equatable, Sendable, Codable {
-    public let tableVersion: String
-    public let platform: String
-    public let taggerVersion: String
-    public let entries: [PoolEntry]
-
-    enum CodingKeys: String, CodingKey {
-        case tableVersion = "table_version"
-        case platform
-        case taggerVersion = "tagger_version"
-        case entries
-    }
-
-    public init(
-        tableVersion: String,
-        platform: String,
-        taggerVersion: String,
-        entries: [PoolEntry]
-    ) {
-        self.tableVersion = tableVersion
-        self.platform = platform
-        self.taggerVersion = taggerVersion
-        self.entries = entries
-    }
-}
-
-extension WordClass {
-    /// The uppercase Penn-style tag string used in the pool wire
-    /// format (cookbook §2.3): `.noun`→`"NOUN"`, `.verb`→`"VERB"`,
-    /// `.other`→`"OTHER"`.
-    var poolTag: String {
-        switch self {
-        case .noun: return "NOUN"
-        case .verb: return "VERB"
-        case .other: return "OTHER"
-        }
-    }
-}
 
 /// The local novel-token accumulation cache with the submit-and-purge
 /// cycle (cookbook §2.2). Thread-safe: a single process-wide instance
@@ -97,8 +44,7 @@ public final class NovelTokenCache: @unchecked Sendable {
     private var pending: [PoolEntry] = []
 
     #if DEBUG
-    // TEST-ONLY witness bookkeeping (WORDCLASS-CACHE-RACE mission,
-    // 2026-07-09). `count` alone cannot prove a SPECIFIC token was
+    // TEST-ONLY witness bookkeeping. `count` alone cannot prove a SPECIFIC token was
     // recorded when this instance is `sharedNovelCache` — a process-wide
     // singleton other parallel test suites also record into and drain
     // concurrently, so a before/after global-count delta is racy. These
@@ -128,8 +74,9 @@ public final class NovelTokenCache: @unchecked Sendable {
     /// table version, platform (`"apple"` / `"other"`), and tagger
     /// version (cookbook §2.3).
     ///
-    ///   the cache reaches the threshold. Defaults to a no-op until the
-    ///   pool endpoint is wired.
+    /// - Parameter submitter: invoked with the drained submission when
+    ///   the cache reaches the threshold. Defaults to a no-op for tests and
+    ///   isolated construction.
     public init(
         tableVersion: String,
         platform: String,
@@ -188,7 +135,7 @@ public final class NovelTokenCache: @unchecked Sendable {
         return pending.count
     }
 
-    // MARK: - Test-only witness seam (WORDCLASS-CACHE-RACE, 2026-07-09)
+    // MARK: - Test-only witness seam
 
     /// Registers `token` for witness tracking ahead of a `record` call a
     /// test expects (or expects NOT) to happen. Call this BEFORE
@@ -199,6 +146,7 @@ public final class NovelTokenCache: @unchecked Sendable {
     /// Test-only: no production call site uses this. Safe to call on
     /// `sharedNovelCache` from a parallel test suite because it only
     /// ever affects observability of the exact token string given, not
+    /// buffering/threshold/submission behavior for any token.
     #if DEBUG
     public func watch(token: String) {
         lock.lock()
