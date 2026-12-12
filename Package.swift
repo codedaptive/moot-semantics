@@ -15,8 +15,8 @@ let package = Package(
         .library(name: "LatticeLibProviders", targets: ["LatticeLibProviders"])
     ],
     dependencies: [
-        .package(url: "https://github.com/codedaptive/moot-core.git", exact: "1.1.8"),
-        .package(url: "https://github.com/codedaptive/moot-system.git", exact: "1.1.8")
+        .package(url: "https://github.com/codedaptive/moot-core.git", exact: "1.1.9"),
+        .package(url: "https://github.com/codedaptive/moot-system.git", exact: "1.1.9")
     ],
     targets: [
         .target(

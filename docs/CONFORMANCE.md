@@ -2,7 +2,7 @@
 # Conformance
 
 This document records the executable conformance surface shipped in
-`moot-semantics` `v1.1.8`, generated from canonical source commit `6dac17f03e3e033884300a31343af7db37e3df74`.
+`moot-semantics` `v1.1.9`, generated from canonical source commit `8c2f79240631437d40050dd0a45a9443931aba5c`.
 It replaces the venue-bootstrap placeholder; package source is loaded.
 
 ## Release gates

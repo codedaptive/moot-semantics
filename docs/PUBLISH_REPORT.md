@@ -2,7 +2,7 @@
 # Publish Report
 
 Venue: `moot-semantics`
-Source commit: `6dac17f03e3e033884300a31343af7db37e3df74`
+Source commit: `8c2f79240631437d40050dd0a45a9443931aba5c`
 
 ## Loaded Packages
 
