@@ -916,7 +916,7 @@ dependencies = [
 [[package]]
 name = "moot-product-identity"
 version = "0.1.0"
-source = "git+https://github.com/codedaptive/moot-core?tag=v1.1.9#2fbefc04fe270c41b33640dea40355afe4a20ed1"
+source = "git+https://github.com/codedaptive/moot-core?tag=v1.1.0#773238535d42674f8374ee48300fabd0b94b2ba5"
 dependencies = [
  "serde_json",
 ]
