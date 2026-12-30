@@ -1,3 +1,4 @@
+// codechi:test zit
 // Pins lookup precedence, uppercase folding and classification vectors; lowercase
 // WordClass wire values and round trips; bundled minimum OS and lowercase entries;
 // and seed visibility without a live-table version bump. The classification

@@ -1,3 +1,4 @@
+// codechi:test rit
 // shared_vectors_test.rs — EideticLib Rust cross-port conformance gates for the
 // vector files that are not lookup vectors.
 //

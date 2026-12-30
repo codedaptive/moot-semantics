@@ -1,3 +1,4 @@
+// codechi:test zit
 // fdc_matcher_build_tests.rs — construction tests for FdcMatcher (test-only)
 //
 // Registered from fdc_matcher.rs under #[cfg(test)]. It is a child module of

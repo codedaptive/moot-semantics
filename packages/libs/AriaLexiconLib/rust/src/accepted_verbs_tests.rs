@@ -1,3 +1,4 @@
+// codechi:test zit
 use super::*;
 
 // Every row of the acceptance matrix, checked against architecture

@@ -1,3 +1,4 @@
+// codechi:test zit
 // Pins non-Latin case folding with the Swift twin normalizeFoldsNonLatinCase
 // in Tests/LatticeLibTests/TextPrimitivesTests.swift.
 

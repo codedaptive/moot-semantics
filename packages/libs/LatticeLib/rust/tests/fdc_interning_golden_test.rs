@@ -1,3 +1,4 @@
+// codechi:test zit
 // fdc_interning_golden_test.rs
 //
 // Golden-anchor conformance test for FdcMatcher runtime anchors. These anchors

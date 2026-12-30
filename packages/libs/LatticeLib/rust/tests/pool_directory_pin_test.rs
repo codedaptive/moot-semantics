@@ -1,3 +1,4 @@
+// codechi:test zit
 //! The pool directory rules, pinned as literals in both ports.
 //!
 //! Both ports must pin the same two strings. A silent change to the Apple

@@ -1,3 +1,4 @@
+// codechi:test zit
 use lattice_lib::{Fdc, FdcSemanticCandidate, FdcSemanticDecision};
 use serde::Deserialize;
 

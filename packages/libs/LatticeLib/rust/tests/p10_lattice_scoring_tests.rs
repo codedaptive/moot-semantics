@@ -1,3 +1,4 @@
+// codechi:test zit
 use lattice_lib::lattice_scoring::{label_set, LatticeLabel, LatticeLabelCatalog, LatticeScore,
     LatticeScoreDisposition, LatticeScoreKind, LatticeScoreRequest, LatticeScoreResult};
 

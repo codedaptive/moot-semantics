@@ -1,3 +1,4 @@
+// codechi:test rit
 // warm_test.rs: tests for eidetic_lib::warm, the call that loads
 // lattice_lib's FDC artifacts (and with them the word-class table) ahead
 // of the first lookup.

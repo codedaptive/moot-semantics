@@ -1,3 +1,4 @@
+// codechi:test zit
 //! The writable WordClassTable artifact must never be loaded from a
 //! CWD-relative path.
 //!

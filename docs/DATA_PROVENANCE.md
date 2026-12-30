@@ -3,10 +3,10 @@
 
 This venue contains package source loaded by the public-library publisher.
 
-- Venue release: `v1.1.9`
+- Venue release: `v1.2.0`
 - Canonical source repository: `mootx01-ee`
-- Canonical source commit: `8c2f79240631437d40050dd0a45a9443931aba5c`
-- Source snapshot date: `2026-12-12T07:58:13-06:00`
+- Canonical source commit: `d178a5af4da369be5ebf84c1d378e150a2e596cc`
+- Source snapshot date: `2026-12-29T15:07:07-06:00`
 - Publisher: `scripts/lib_publish/publish-libraries.py`
 - Venue license: Apache-2.0, subject to any exception recorded in
   [`LICENSES_THIRD_PARTY.md`](LICENSES_THIRD_PARTY.md)
@@ -31,6 +31,9 @@ This venue contains package source loaded by the public-library publisher.
 | [`packages/libs/LatticeLib/Sources/LatticeLib/Resources/QIDFacts.json`](../packages/libs/LatticeLib/Sources/LatticeLib/Resources/QIDFacts.json) | runtime/package resource | `20d1b72c4dccb2f72be6cb7068549d7c869b80d1b1a92e7a4e69722c80a11777` |
 | [`packages/libs/LatticeLib/Sources/LatticeLib/Resources/SnowballEnglish.json`](../packages/libs/LatticeLib/Sources/LatticeLib/Resources/SnowballEnglish.json) | runtime/package resource | `2c3ac2aedf2f263e9c95b388e6ec4014041a5a1b1c7d60e8b417cb1f4c9d5ae6` |
 | [`packages/libs/LatticeLib/Sources/LatticeLib/Resources/WordClassTable.json`](../packages/libs/LatticeLib/Sources/LatticeLib/Resources/WordClassTable.json) | runtime/package resource | `5bc0ae1616778e8314b06fcbe3e445e8531934ae82d35102990eff6edd066eba` |
+| [`packages/libs/LatticeLib/Tests/Conformance/gliclass_fgz_coreai_reference_v1.json`](../packages/libs/LatticeLib/Tests/Conformance/gliclass_fgz_coreai_reference_v1.json) | test/conformance vector | `6a137937d81c452818c514b34f7a42220a39449c4d04dae6a4026ad929208a9c` |
+| [`packages/libs/LatticeLib/Tests/Conformance/gliclass_fgz_onnx_reference_v1.json`](../packages/libs/LatticeLib/Tests/Conformance/gliclass_fgz_onnx_reference_v1.json) | test/conformance vector | `f53e75099db9c9ec31aaa948f0320b7df92cc7cd51486c35366ed46c324d96c6` |
+| [`packages/libs/LatticeLib/Tests/Conformance/gliclass_fgz_onnx_reference_v1.receipt.json`](../packages/libs/LatticeLib/Tests/Conformance/gliclass_fgz_onnx_reference_v1.receipt.json) | test/conformance vector | `0f2b71152f47d0aa000950785b27426d261fdf639426176a1bf2ffdae8ee2d9f` |
 | [`packages/libs/LatticeLib/Tests/Conformance/gliclass_prompt_ids_v1.json`](../packages/libs/LatticeLib/Tests/Conformance/gliclass_prompt_ids_v1.json) | test/conformance vector | `6e90f186143d2df41cb469ef4adb6662e3ccdd685591e3b07609938b30f32cd2` |
 | [`packages/libs/LatticeLib/Tests/Conformance/gliclass_selector_v1.json`](../packages/libs/LatticeLib/Tests/Conformance/gliclass_selector_v1.json) | test/conformance vector | `6f3886ebfcdbe2abe7ce5ddddaf2ad04cc54a3d44c899833e02f4f6e7fc1b56f` |
 | [`packages/libs/LatticeLib/Tests/Conformance/gliclass_tokenizer_v1.json`](../packages/libs/LatticeLib/Tests/Conformance/gliclass_tokenizer_v1.json) | test/conformance vector | `879c2bc610c79b03a3fb72e1e80b6d966615b957bdaedf137f1e87270c90935b` |

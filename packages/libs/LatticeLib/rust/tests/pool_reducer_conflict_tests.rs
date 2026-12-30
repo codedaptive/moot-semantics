@@ -1,3 +1,4 @@
+// codechi:test zit
 // pool_reducer_conflict_tests.rs — Integration force-tests for the
 // PoolReducer merge-conflict policy (cookbook §10; LATTICELIB_INTERFACE
 // "Merge rules" / LWW-style first-occurrence-wins).

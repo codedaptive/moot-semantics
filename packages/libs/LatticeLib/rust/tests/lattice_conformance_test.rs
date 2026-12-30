@@ -1,3 +1,4 @@
+// codechi:test zit
 // lattice_conformance_test.rs — cross-port agreement for the deterministic
 // language layer: the compatibility-fold normalizer and the HMM/Viterbi
 // novel-token tagger.

@@ -1,3 +1,4 @@
+// codechi:test zit
 // no_record_accumulation_test.rs — Pool-accumulation non-recording gate.
 //
 // The shared exclusive lock isolates the SHARED_NOVEL_CACHE count comparison

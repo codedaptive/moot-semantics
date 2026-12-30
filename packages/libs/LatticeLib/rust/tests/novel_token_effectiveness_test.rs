@@ -1,3 +1,4 @@
+// codechi:test zit
 // novel_token_effectiveness_test.rs — Force-tests for novel-token learning
 //
 // Proves the novel-token learning loop is EFFECTIVE end-to-end

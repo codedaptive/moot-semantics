@@ -1,3 +1,4 @@
+// codechi:test zut
 //! The bundled FDCSignatures.json artifact contract
 //! (FDC_ENCODER_CANONICAL § 2/§ 7-build, cookbook § 7): source-owned
 //! term lists, provenance weights, and all unique frame codes.

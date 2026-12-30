@@ -1,3 +1,4 @@
+// codechi:test zit
 //! Pool submissions must never be written to a process-relative directory.
 //!
 //! `default_pool_dir()` returns a `PathBuf::from(".")` sentinel when no trusted

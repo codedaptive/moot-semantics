@@ -1,3 +1,4 @@
+// codechi:test zit
 // novel_token_tagger_choice_test.rs — NovelTokenTaggerChoice in LatticeLib Rust
 //
 // Selected HMM/choice smoke regressions:

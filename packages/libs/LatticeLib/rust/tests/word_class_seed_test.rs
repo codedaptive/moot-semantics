@@ -1,3 +1,4 @@
+// codechi:test zit
 // word_class_seed_test.rs — Checks the curated WordClassTable seed: its header
 // fields, artifact counts, fast-path routing of seeded tokens, and ambiguous-word
 // absence.

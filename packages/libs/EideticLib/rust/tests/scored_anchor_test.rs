@@ -1,3 +1,4 @@
+// codechi:test rit
 // scored_anchor_test.rs: tests for scored_anchor::scored_anchor. The
 // view never alters the anchor, and `agreement` is None when there is no
 // scored suggestion.

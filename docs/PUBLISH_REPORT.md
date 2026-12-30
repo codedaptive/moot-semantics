@@ -2,7 +2,7 @@
 # Publish Report
 
 Venue: `moot-semantics`
-Source commit: `8c2f79240631437d40050dd0a45a9443931aba5c`
+Source commit: `d178a5af4da369be5ebf84c1d378e150a2e596cc`
 
 ## Loaded Packages
 
@@ -28,15 +28,21 @@ Removed internal/process comment lines:
 - `packages/libs/AriaLexiconLib/Package.swift`: 1 line(s)
 - `packages/libs/EideticLib/rust/src/segmenter.rs`: 1 line(s)
 - `packages/libs/LatticeLib/Sources/LatticeLib/NovelTokenTaggerChoice.swift`: 1 line(s)
+- `packages/libs/LatticeLib/Tests/Conformance/gliclass_fgz_onnx_reference_v1.receipt.json`: 6 line(s)
+- `packages/libs/LatticeLib/rust/providers/tests/integration/fgz_onnx_reference_support.rs`: 1 line(s)
 - `packages/libs/LatticeLib/rust/src/word_class/novel_token_tagger_choice.rs`: 1 line(s)
+- `packages/libs/LatticeLib/swift/providers/Tests/Integration/LatticeLibProvidersIntegrationTests/LatticeFGZCoreAILiveTests.swift`: 1 line(s)
 
 ## Dependency Rewrites
 
 Rewritten cross-venue Cargo dependencies:
 
-- packages/libs/LatticeLib/rust-providers/Cargo.toml: `model-runtime-kit` -> `codedaptive/moot-system`
 - packages/libs/LatticeLib/rust/Cargo.toml: `moot-product-identity` -> `codedaptive/moot-core`
 - packages/libs/LatticeLib/rust/Cargo.toml: `substrate-kernel` -> `codedaptive/moot-core`
+- packages/libs/LatticeLib/rust/providers/Cargo.toml: `model-runtime-kit-providers` -> `codedaptive/moot-system`
+- packages/libs/LatticeLib/rust/providers/Cargo.toml: `model-runtime-kit` -> `codedaptive/moot-system`
+- packages/libs/LatticeLib/rust/providers/Cargo.toml: `model-runtime-kit` -> `codedaptive/moot-system`
+- packages/libs/LatticeLib/rust/providers/Cargo.toml: `onnx-runtime-lib` -> `codedaptive/moot-system`
 
 ## Notes
 

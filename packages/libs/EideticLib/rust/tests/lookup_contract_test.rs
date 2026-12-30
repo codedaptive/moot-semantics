@@ -1,3 +1,4 @@
+// codechi:test rit
 // lookup_contract_test.rs: end-to-end tests for EideticLib's public lookup
 // contract against LatticeLib's bundled FDC artifacts.
 

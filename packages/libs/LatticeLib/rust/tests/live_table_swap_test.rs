@@ -1,3 +1,4 @@
+// codechi:test zit
 // live_table_swap_test.rs
 //
 // Force-tests for the LIVE ATOMIC WordClassTable swap (cookbook §1.3/§2.2).

@@ -1,3 +1,4 @@
+// codechi:test zit
 // code_test.rs — FDC code grammar conformance
 //
 // Every shared input/expected pair must produce the same result from

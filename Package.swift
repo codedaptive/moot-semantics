@@ -15,8 +15,8 @@ let package = Package(
         .library(name: "LatticeLibProviders", targets: ["LatticeLibProviders"])
     ],
     dependencies: [
-        .package(url: "https://github.com/codedaptive/moot-core.git", exact: "1.1.9"),
-        .package(url: "https://github.com/codedaptive/moot-system.git", exact: "1.1.9")
+        .package(url: "https://github.com/codedaptive/moot-core.git", exact: "1.2.0"),
+        .package(url: "https://github.com/codedaptive/moot-system.git", exact: "1.2.0")
     ],
     targets: [
         .target(
@@ -54,17 +54,17 @@ let package = Package(
         .target(
             name: "LatticeLibProviders",
             dependencies: ["LatticeLib", .product(name: "ModelRuntimeKit", package: "moot-system"), .product(name: "ModelRuntimeKitProviders", package: "moot-system")],
-            path: "packages/libs/LatticeLib/swift-providers/Sources/LatticeLibProviders"
+            path: "packages/libs/LatticeLib/swift/providers/Sources/LatticeLibProviders"
         ),
         .testTarget(
             name: "LatticeLibProvidersTests",
-            dependencies: ["LatticeLibProviders", .product(name: "ModelRuntimeKit", package: "moot-system")],
-            path: "packages/libs/LatticeLib/swift-providers/Tests/LatticeLibProvidersTests"
+            dependencies: ["LatticeLibProviders", .product(name: "ModelRuntimeKit", package: "moot-system"), .product(name: "ModelRuntimeKitProviders", package: "moot-system")],
+            path: "packages/libs/LatticeLib/swift/providers/Tests/LatticeLibProvidersTests"
         ),
         .testTarget(
             name: "LatticeLibProvidersIntegrationTests",
-            dependencies: ["LatticeLibProviders", .product(name: "ModelRuntimeKit", package: "moot-system"), .product(name: "ModelRuntimeKitProviders", package: "moot-system")],
-            path: "packages/libs/LatticeLib/swift-providers/Tests/Integration/LatticeLibProvidersIntegrationTests"
+            dependencies: ["LatticeLibProviders", .product(name: "ModelRuntimeKit", package: "moot-system"), .product(name: "ModelRuntimeKitProviders", package: "moot-system"), .product(name: "ModelRuntimeKitTestSupport", package: "moot-system")],
+            path: "packages/libs/LatticeLib/swift/providers/Tests/Integration/LatticeLibProvidersIntegrationTests"
         )
     ]
 )

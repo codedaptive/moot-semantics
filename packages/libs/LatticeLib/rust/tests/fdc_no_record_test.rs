@@ -1,3 +1,4 @@
+// codechi:test zit
 // fdc_no_record_test.rs — Integration tests for the non-recording
 // encode-anchor path.
 //

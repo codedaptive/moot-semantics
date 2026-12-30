@@ -31,7 +31,7 @@ Several systems need an inexpensive, offline, deterministic way to map terms to 
 
 ## Installation
 
-EideticLib is a package inside the MOOTx01 repository and is not published to `crates.io` or a Swift package registry. Depend on it by path; it needs LatticeLib beside it. See [INSTALL.md](INSTALL.md).
+EideticLib is a package inside the MOOTx01 repository and is not published to `crates.io` or a Swift package registry. Depend on it by path; it needs LatticeLib beside it. See [INSTALL](../../../docs/guide/EIDETICLIB_INSTALL.md).
 
 ## API
 
@@ -83,7 +83,7 @@ If you redistribute the data files, you must comply with their respective licens
 
 ## Contributing
 
-See [CONTRIBUTING.md](CONTRIBUTING.md). Changes to the lookup path or the shared vectors need a conformance check in both ports.
+See [CONTRIBUTING](../../../docs/guide/EIDETICLIB_CONTRIBUTING.md). Changes to the lookup path or the shared vectors need a conformance check in both ports.
 
 ## Status
 

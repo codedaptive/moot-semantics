@@ -1,3 +1,4 @@
+// codechi:test rit
 // lookup_conformance_test.rs — EideticLib Rust cross-language conformance gate.
 //
 // Reads Tests/SharedVectors/lookup_vectors.json (schema_version 2) and asserts

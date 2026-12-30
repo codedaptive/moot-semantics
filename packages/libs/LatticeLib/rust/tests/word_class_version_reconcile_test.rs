@@ -1,3 +1,4 @@
+// codechi:test zit
 // word_class_version_reconcile_test.rs — Tests for the load-path half of the
 // writable WordClassTable version gate (LATTICELIB_SPEC §7.2 rule 6 and §7.3).
 //

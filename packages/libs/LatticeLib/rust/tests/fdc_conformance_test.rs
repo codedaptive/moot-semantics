@@ -1,3 +1,4 @@
+// codechi:test zit
 // fdc_conformance_test.rs — FDC façade conformance and stemmer gate
 //
 // `fdc_conformance_all_vectors_match` checks the code from `Fdc::encode`

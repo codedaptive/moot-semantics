@@ -6,8 +6,6 @@
 // (Frame-Directed Classification) engine and the shared text
 // primitives. The LatticeLib product depends on the in-repo libraries
 // MootProductIdentity, SubstrateML and SubstrateKernel, and on no kit.
-// The lattice classifier's providers (GLiClass inference on Core AI and its
-// host registration) are the separate package in swift-providers/.
 
 import PackageDescription
 
