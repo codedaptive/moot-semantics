@@ -23,7 +23,7 @@ path = "tests/main.rs"
 serde = { version = "1", features = ["derive"] }
 serde_json = { workspace = true }
 unicode-segmentation = "1"
-substrate-kernel = { package = "substrate-kernel", git = "https://github.com/codedaptive/moot-core", tag = "v1.2.0" }
+substrate-kernel = { package = "substrate-kernel", git = "https://github.com/codedaptive/moot-core", tag = "v1.1.9" }
 # moot-product-identity: the novel-token pool's two folder names and its two
 # base directories — `LATTICE_FOLDER` under the Apple container, and the
 # configuration directory on Linux and Windows — resolved the same way every
