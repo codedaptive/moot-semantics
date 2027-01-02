@@ -433,7 +433,7 @@ dependencies = [
  "half",
  "model-runtime-kit",
  "model-runtime-kit-providers",
- "onnx-runtime-lib",
+ "onnx-runtime-lib 0.1.0 (git+https://github.com/codedaptive/moot-system?tag=v1.1.9)",
  "ort",
  "serde",
  "serde_json",
@@ -533,7 +533,7 @@ dependencies = [
  "half",
  "model-runtime-kit",
  "onig",
- "onnx-runtime-lib",
+ "onnx-runtime-lib 0.1.0 (git+https://github.com/codedaptive/moot-system?tag=v1.2.0)",
  "ort",
  "serde",
  "serde_json",
@@ -650,6 +650,14 @@ checksum = "1e68317604e77e53b85896388e1a803c1d21b74c899ec9e5e1112db90735edd7"
 dependencies = [
  "cc",
  "pkg-config",
+]
+
+[[package]]
+name = "onnx-runtime-lib"
+version = "0.1.0"
+source = "git+https://github.com/codedaptive/moot-system?tag=v1.1.9#b130a2b44d4d492eeb189b7f1415c9bedfbeba55"
+dependencies = [
+ "ort",
 ]
 
 [[package]]

@@ -27,7 +27,7 @@ serde_json = { workspace = true }
 tokenizers = { version = "=0.21.4", default-features = false, features = ["onig"] }
 ort = { version = "=2.0.0-rc.10", default-features = false, features = ["std", "load-dynamic", "half"] }
 half = "2"
-onnx-runtime-lib = { package = "onnx-runtime-lib", git = "https://github.com/codedaptive/moot-system", tag = "v1.2.0" }
+onnx-runtime-lib = { package = "onnx-runtime-lib", git = "https://github.com/codedaptive/moot-system", tag = "v1.1.9" }
 
 [dev-dependencies]
 tempfile = "3"
